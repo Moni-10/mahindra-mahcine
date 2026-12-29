@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" role="img" aria-labelledby="t">
+  <title id="t">Engineer with questions - Mohindra Machine FAQ</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0C548"/>
+      <stop offset="1" stop-color="#C8950F"/>
+    </linearGradient>
+    <linearGradient id="jacket" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a3620"/>
+      <stop offset="1" stop-color="#402515"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6CDA6"/>
+      <stop offset="1" stop-color="#E9B288"/>
+    </linearGradient>
+  </defs>
+
+  <!-- floor shadow -->
+  <ellipse cx="240" cy="532" rx="130" ry="14" fill="#402515" opacity=".12"/>
+
+  <!-- question bubbles -->
+  <g>
+    <path d="M338 168 L352 140 L372 160 Z" fill="#C8950F"/>
+    <circle cx="384" cy="104" r="58" fill="url(#gold)"/>
+    <text x="384" y="128" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="72" fill="#fff">?</text>
+  </g>
+  <g>
+    <path d="M128 196 L124 168 L102 180 Z" fill="#402515"/>
+    <circle cx="96" cy="146" r="40" fill="#402515"/>
+    <text x="96" y="164" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="50" fill="#F0C548">?</text>
+  </g>
+  <g>
+    <circle cx="424" cy="232" r="24" fill="#FBF1D9" stroke="#E2C27A" stroke-width="2"/>
+    <text x="424" y="243" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="30" fill="#402515">?</text>
+  </g>
+  <circle cx="58" cy="236" r="9" fill="#F0C548"/>
+  <circle cx="452" cy="40" r="7" fill="#402515" opacity=".6"/>
+
+  <!-- legs -->
+  <rect x="198" y="382" width="36" height="134" rx="14" fill="#2f3a56"/>
+  <rect x="246" y="382" width="36" height="134" rx="14" fill="#27304a"/>
+  <!-- shoes -->
+  <path d="M188 512 Q188 496 206 496 L236 496 L240 522 L190 522 Q186 520 188 512 Z" fill="#2a170c"/>
+  <path d="M244 496 L274 496 Q292 496 292 512 Q294 520 290 522 L240 522 Z" fill="#2a170c"/>
+
+  <!-- body / jacket -->
+  <path d="M168 270 Q168 232 208 228 L272 228 Q312 232 312 270 L316 392 Q316 404 302 404 L178 404 Q164 404 164 392 Z" fill="url(#jacket)"/>
+  <!-- shirt V -->
+  <path d="M218 228 L240 268 L262 228 Z" fill="#fff"/>
+  <!-- hi-vis stripes -->
+  <rect x="166" y="330" width="148" height="12" fill="url(#gold)"/>
+  <rect x="166" y="356" width="148" height="6" fill="#F0C548" opacity=".7"/>
+  <!-- zip -->
+  <line x1="240" y1="268" x2="240" y2="404" stroke="#2a170c" stroke-width="3"/>
+  <!-- logo patch -->
+  <rect x="245" y="288" width="46" height="24" rx="4" fill="#F0C548"/>
+  <text x="268" y="298" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="6.5" fill="#402515">MOHINDRA</text>
+  <text x="268" y="307" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="6.5" fill="#402515">MACHINE</text>
+
+  <!-- left arm holding clipboard -->
+  <path d="M182 250 Q150 290 150 330 Q152 350 176 352" fill="none" stroke="#4d2e1a" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(-10 186 340)">
+    <rect x="140" y="300" width="84" height="104" rx="8" fill="#fff" stroke="#E2C27A" stroke-width="3"/>
+    <rect x="166" y="292" width="32" height="14" rx="4" fill="#C8950F"/>
+    <rect x="154" y="322" width="56" height="6" rx="3" fill="#402515" opacity=".7"/>
+    <rect x="154" y="338" width="44" height="6" rx="3" fill="#402515" opacity=".35"/>
+    <rect x="154" y="354" width="52" height="6" rx="3" fill="#402515" opacity=".35"/>
+    <rect x="154" y="370" width="36" height="6" rx="3" fill="#402515" opacity=".35"/>
+    <circle cx="206" cy="386" r="7" fill="#F0C548"/>
+  </g>
+  <circle cx="190" cy="352" r="14" fill="url(#skin)"/>
+
+  <!-- neck -->
+  <rect x="226" y="200" width="28" height="34" rx="8" fill="#E9B288"/>
+
+  <!-- head -->
+  <circle cx="240" cy="168" r="50" fill="url(#skin)"/>
+  <ellipse cx="189" cy="172" rx="9" ry="13" fill="#E9B288"/>
+  <ellipse cx="291" cy="172" rx="9" ry="13" fill="#E9B288"/>
+  <!-- hair -->
+  <path d="M192 150 Q194 128 214 122 L268 122 Q288 128 290 150 Q276 138 240 138 Q206 138 192 150 Z" fill="#3a2214"/>
+  <!-- eyebrows (curious) -->
+  <path d="M212 154 Q222 146 232 152" fill="none" stroke="#3a2214" stroke-width="4" stroke-linecap="round"/>
+  <path d="M250 148 Q260 142 270 150" fill="none" stroke="#3a2214" stroke-width="4" stroke-linecap="round"/>
+  <!-- eyes -->
+  <circle cx="222" cy="170" r="5" fill="#2a170c"/>
+  <circle cx="260" cy="168" r="5" fill="#2a170c"/>
+  <circle cx="224" cy="168" r="1.6" fill="#fff"/>
+  <circle cx="262" cy="166" r="1.6" fill="#fff"/>
+  <!-- cheeks -->
+  <circle cx="210" cy="188" r="7" fill="#F09A7A" opacity=".35"/>
+  <circle cx="272" cy="188" r="7" fill="#F09A7A" opacity=".35"/>
+  <!-- mouth (thinking) -->
+  <path d="M230 194 Q241 203 252 194" fill="none" stroke="#8a4a2a" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- hard hat -->
+  <path d="M186 146 Q186 92 240 90 Q294 92 294 146 Z" fill="url(#gold)"/>
+  <rect x="226" y="92" width="28" height="54" rx="6" fill="#F0C548"/>
+  <rect x="176" y="140" width="128" height="14" rx="7" fill="#B8860B"/>
+
+  <!-- right arm: hand on chin -->
+  <path d="M298 250 Q336 290 320 318 Q304 336 272 214" fill="none" stroke="#4d2e1a" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="268" cy="210" r="15" fill="url(#skin)"/>
+  <path d="M258 202 Q264 196 272 200" fill="none" stroke="#D99B70" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

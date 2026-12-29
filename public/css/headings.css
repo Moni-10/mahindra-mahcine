@@ -1,0 +1,33 @@
+/* One heading style for the whole website. Change sizes here only.
+   h1 = page banner only. h2 = section, h3 = card or question inside a section, h4-h6 = smaller parts.
+   Component files set colour and spacing, never font or size. */
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Jost', sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: normal;
+  text-transform: none;
+}
+h2 { font-size: clamp(24px, 2.2vw, 32px); }
+h3 { font-size: 18px; }
+h4 { font-size: 17px; }
+h5 { font-size: 16px; }
+h6 { font-size: 15px; }
+
+/* FAQ questions are buttons inside an h3: same look as every other h3 */
+.accordion-header .accordion-button {
+  font: inherit;
+}
+
+/* small label above a section heading (not a heading itself) */
+:where(.eyebrow) {
+  margin-bottom: 8px;
+  font-family: 'Jost', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}

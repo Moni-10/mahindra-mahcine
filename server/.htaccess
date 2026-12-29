@@ -1,0 +1,75 @@
+# Hostinger / Apache / LiteSpeed rules for the static Next.js export (upload the contents of /out to public_html).
+Options -MultiViews -Indexes
+DirectorySlash Off
+RewriteEngine On
+
+# --- Force https and www: every address goes to https://www.mahindramachine.com/... ---
+# (the SSL certificate covers both mahindramachine.com and www.mahindramachine.com)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^ https://www.mahindramachine.com%{REQUEST_URI} [L,R=301]
+
+# Hotlink protection: other websites cannot show our images on their pages.
+# Allowed: our own pages, direct visits, search engines and social / chat link previews.
+RewriteCond %{REQUEST_URI} !(favicon|apple-touch-icon) [NC]
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^https?://([^/]+\.)?mahindramachine\.com [NC]
+RewriteCond %{HTTP_REFERER} !(google|bing|yahoo|duckduckgo|yandex|facebook|instagram|linkedin|whatsapp|twitter|pinterest|youtube)\. [NC]
+RewriteRule \.(webp|jpe?g|png|gif|svg|avif)$ - [F,NC,L]
+
+# Private files: mail settings, PHP includes, enquiry log, caches
+RewriteRule ^(includes|cache|mmw-private)(/|$) - [F,L]
+RewriteRule ^(mail-config|smtp-send)\.php$ - [F,L]
+RewriteRule (^|/)sendmail-log\.txt$ - [F,L]
+
+# Blog (PHP, live from the blog panel): /blog, /blog/<post-slug>, /blog-sitemap.xml
+RewriteCond %{THE_REQUEST} \s/+blogs\.php[\s?] [NC]
+RewriteRule ^ /blog [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+blog\.php\?slug=([a-z0-9-]+)[\s&] [NC]
+RewriteRule ^ /blog/%1? [R=301,L,NE]
+RewriteRule ^blog$ blogs.php [L,QSA]
+RewriteRule ^blog/([A-Za-z0-9-]+)$ blog.php?slug=$1 [L,QSA]
+RewriteRule ^blog-sitemap\.xml$ blog-sitemap.php [L]
+
+# Team page was removed: send old links to About Us instead of a 404
+RewriteRule ^team(\.html)?/?$ /about [R=301,L]
+
+# Products page was renamed: /machines -> /our-machines
+RewriteRule ^machines(\.html)?/?$ /our-machines [R=301,L]
+
+# Old site URLs -> new clean URLs (301 keeps the Google ranking of the old pages)
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# Trailing slash -> no trailing slash
+RewriteCond %{REQUEST_URI} !^/$
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Clean URL -> the exported .html file (/about -> about.html)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+ErrorDocument 404 /404.html
+
+# Caching: assets for a long time, HTML always fresh
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+AddType image/x-icon .ico
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/xml application/xml text/plain
+</IfModule>

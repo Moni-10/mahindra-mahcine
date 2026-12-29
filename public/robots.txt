@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Disallow: /sendmail.php
+
+Host: https://www.mahindramachine.com
+Sitemap: https://www.mahindramachine.com/sitemap.xml
+Sitemap: https://www.mahindramachine.com/blog-sitemap.xml
